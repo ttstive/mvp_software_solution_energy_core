@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    background-color: #0a0a0b;
+    color: #f4f4f5;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #111114; }
+  ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+}
+
+@layer components {
+  .ec-card {
+    @apply bg-ec-surface border border-ec-border rounded-md;
+  }
+
+  .ec-input {
+    @apply w-full bg-ec-elevated border border-ec-border rounded-md px-3 py-2 text-sm text-ec-text
+           placeholder-ec-text3 focus:border-ec-amber focus:outline-none focus:ring-1 focus:ring-amber-500/20
+           transition-colors;
+  }
+
+  .ec-select {
+    @apply w-full bg-ec-elevated border border-ec-border rounded-md px-3 py-2 text-sm text-ec-text
+           focus:border-ec-amber focus:outline-none transition-colors cursor-pointer;
+  }
+
+  .ec-btn-primary {
+    @apply bg-ec-amber hover:bg-ec-amberL text-black font-semibold px-5 py-2.5 rounded-md
+           transition-all duration-150 active:scale-95 inline-flex items-center gap-2 cursor-pointer;
+  }
+
+  .ec-btn-secondary {
+    @apply bg-ec-elevated hover:bg-zinc-800 text-ec-text2 font-medium px-5 py-2.5 rounded-md
+           border border-ec-border hover:border-zinc-600 transition-all duration-150
+           active:scale-95 inline-flex items-center gap-2 cursor-pointer;
+  }
+
+  .ec-label {
+    @apply text-xs font-medium text-ec-text3 uppercase tracking-wider mb-1.5 block;
+  }
+
+  .ec-tab-active {
+    @apply border-ec-amber text-ec-amber bg-amber-500/5;
+  }
+
+  .ec-tab-inactive {
+    @apply border-transparent text-ec-text3 hover:text-ec-text2;
+  }
+}
+
+/* Orthogonal topology line animation */
+@keyframes flow {
+  from { stroke-dashoffset: 16; }
+  to   { stroke-dashoffset: 0;  }
+}
+.topo-power   { stroke-dasharray: 8 4; animation: flow 1.4s linear infinite; }
+.topo-cooling { stroke-dasharray: 8 4; animation: flow 2.0s linear infinite; }
+.topo-thermal { stroke-dasharray: 4 6; animation: flow 3.0s linear infinite; }
+.topo-data    { stroke-dasharray: 3 5; animation: none; }
+
+/* Status indicator — only on real live elements */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.ec-live { animation: blink 2.4s ease-in-out infinite; }
+
+/* Subtle dot grid background */
+.ec-grid-bg {
+  background-image: radial-gradient(circle, #27272a 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Terminal cursor blink */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.terminal-cursor { animation: cursor-blink 1s step-end infinite; }
+
+/* Scan-line for generating screen */
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(100vh); }
+}
+.scan-line {
+  position: fixed; inset: 0; pointer-events: none; z-index: 40;
+  background: linear-gradient(transparent 50%, rgba(245,158,11,0.018) 50%);
+  background-size: 100% 3px;
+  animation: scan 6s linear infinite;
+}
+
+/* Node entrance */
+@keyframes node-in {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1);   }
+}
+.node-enter { animation: node-in 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards; }
